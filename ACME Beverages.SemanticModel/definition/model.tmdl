@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Fact Transactions","Dim Countries","Dim Customers","Dim Date","Dim Exchange rates","Dim Regions","Dim Sales reps","Dim skus","Dim Territories","Dim Currency","Fact Plan Forecast","2026","P&L Data"]
+
+ref table 'Fact Transactions'
+ref table 'Dim Countries'
+ref table 'Dim Customers'
+ref table 'Dim Date'
+ref table 'Dim Exchange rates'
+ref table 'Dim Regions'
+ref table 'Dim Sales reps'
+ref table 'Dim skus'
+ref table 'Dim Territories'
+ref table 'Dim Currency'
+ref table 'Measure Table'
+ref table 'Fact Plan Forecast'
+ref table 2026
+ref table 'P&L Data'
+
+ref cultureInfo en-US
+

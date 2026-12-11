@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ACME Beverages"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "580272fe-9ea0-b9f4-4600-3bd2c434579c"
+  }
+}

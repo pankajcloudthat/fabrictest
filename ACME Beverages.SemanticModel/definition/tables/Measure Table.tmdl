@@ -1,0 +1,186 @@
+table 'Measure Table'
+	lineageTag: 9ae95e08-a6a3-485b-8069-349855f63cf7
+
+	measure 'Total Net Revenue GC' = SUM ( 'Fact Transactions'[Net Revenue GC] )
+		displayFolder: Revenue
+		lineageTag: 2f759dd9-3097-415d-ac5f-4e34b7c03080
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Revenue' =
+			
+			SUM ( 'Fact Transactions'[Gross Revenue GC] )
+		displayFolder: Revenue
+		lineageTag: 9df5831e-3f09-44fe-a598-a09a2d21f2da
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue PY' =
+			
+			CALCULATE (
+			    [Total Net Revenue GC],
+			    DATEADD ( 'Dim Date'[Date], -1, YEAR )
+			)
+		displayFolder: Revenue
+		lineageTag: d0befa6a-b309-4f4d-b27c-30d072b07e7a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue YoY %' =
+			
+			DIVIDE (
+			    [Total Net Revenue GC] - [Revenue PY],
+			    [Revenue PY]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Revenue
+		lineageTag: bc3836b4-dc7f-4756-95d7-2f08d788598f
+
+	measure 'Revenue YTD' =
+			
+			TOTALYTD (
+			    [Total Net Revenue GC],
+			    'Dim Date'[Date]
+			)
+		displayFolder: Revenue
+		lineageTag: a56f311e-8a4d-4d5e-bbf2-51dfed4813a3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Gross Profit GC' =
+			
+			SUM ( 'Fact Transactions'[Gross Profit GC] )
+		displayFolder: Profitability
+		lineageTag: 432a9e48-203c-48eb-b408-a8cd5829df69
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Profit Margin %' =
+			
+			DIVIDE (
+			    [Total Gross Profit GC],
+			    [Total Net Revenue GC]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Profitability
+		lineageTag: 86ad614d-da24-415d-b7cb-298076b7c881
+
+	measure '2025 COGS' =
+			
+			VAR COGS2025 =
+			    CALCULATE(
+			        SUM('Fact Transactions'[Total COGS GC]),
+			        'Dim Date'[Year] = 2025
+			    )
+			RETURN
+			IF(
+			    MAX('Dim Date'[Year]) = 2025 ||
+			    NOT HASONEVALUE('Dim Date'[Year]),
+			    COGS2025,
+			    BLANK()
+			)
+		displayFolder: Cost & Discounts
+		lineageTag: 758f9c6a-8a1d-4b09-a80e-cb4a7c485b9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Discount GC' =
+			
+			SUM ( 'Fact Transactions'[Discount GC] )
+		formatString: 0
+		displayFolder: Cost & Discounts
+		lineageTag: 5a75e71f-faf9-4115-9669-0b66555adaac
+
+	measure 'Discount Rate %' = ```
+			
+			DIVIDE (
+			    [Total Discount GC],
+			    [Gross Revenue]
+			) 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Cost & Discounts
+		lineageTag: a872add2-ffbb-4682-9701-ac4e6fe2ba43
+
+	measure '# Invoices' =
+			
+			DISTINCTCOUNT ( 'Fact Transactions'[Invoice ID] )
+		formatString: 0
+		displayFolder: Volume & Activity
+		lineageTag: 5c63c1b6-1b4b-4815-bdd6-c7d3a27bf884
+
+	measure '# Customers' =
+			
+			DISTINCTCOUNT ( 'Fact Transactions'[Customer ID] )
+		formatString: 0
+		displayFolder: Volume & Activity
+		lineageTag: cdf6bd3e-ba1e-41d2-840f-ed1761c9566b
+
+	measure 'Avg Revenue per Customer' =
+			
+			DIVIDE (
+			    [Total Net Revenue GC],
+			    [# Customers]
+			)
+		formatString: 0.00
+		displayFolder: Volume & Activity
+		lineageTag: 161fac70-9463-4ece-a8dc-f73ed082fe81
+
+	measure 'Avg Revenue per Invoice' =
+			
+			DIVIDE (
+			    [Total Net Revenue GC],
+			    [# Invoices]
+			)
+		displayFolder: Volume & Activity
+		lineageTag: 6882d7d0-82e1-485c-a420-1c99725263dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Plan = CALCULATE(SUM('Fact Plan Forecast'[Value]), 'Fact Plan Forecast'[Measure] = "Plan")
+		displayFolder: Plan Forecast
+		lineageTag: afbf7c57-256f-4226-98f0-775968a6b9de
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Forecast = CALCULATE(SUM('Fact Plan Forecast'[Value]), 'Fact Plan Forecast'[Measure] = "Forecast")
+		displayFolder: Plan Forecast
+		lineageTag: c1ffdd5e-0f33-4c62-9550-41529c65133e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '2025 Gross Revenue' =
+			
+			VAR Revenue2025 =
+			    CALCULATE(
+			        SUM('Fact Transactions'[Gross Revenue GC]),
+			        'Dim Date'[Year] = 2025
+			    )
+			RETURN
+			IF(
+			    MAX('Dim Date'[Year]) = 2025 ||
+			    NOT HASONEVALUE('Dim Date'[Year]),
+			    Revenue2025,
+			    BLANK()
+			)
+		displayFolder: Revenue
+		lineageTag: f0560a59-ee99-4875-a1c7-74a3fa60afb8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		isHidden
+		displayFolder: Volume & Activity
+		lineageTag: f272a831-6773-4efa-95db-43334de847c6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measure Table' = calculated
+		mode: import
+		source = {"1"}
+
+	annotation PBI_Id = 8957f2bb61b14f12b16ebdfa56676f60
+

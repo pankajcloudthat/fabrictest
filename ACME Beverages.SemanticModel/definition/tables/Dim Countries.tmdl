@@ -1,0 +1,48 @@
+table 'Dim Countries'
+	lineageTag: e32066f0-dd9c-4d44-8984-9e8b6fe7fa4e
+
+	column 'Country Code'
+		dataType: string
+		isHidden
+		lineageTag: 96ec0a76-fc0e-4fb9-afdb-f5839b09bd10
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Name'
+		dataType: string
+		lineageTag: ac48f03a-6f43-437e-8607-7e9f6e390b1b
+		summarizeBy: none
+		sourceColumn: Country Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region Code'
+		dataType: string
+		isHidden
+		lineageTag: dda2129d-5d96-4857-9265-20de312bda83
+		summarizeBy: none
+		sourceColumn: Region Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Countries' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\countries.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Renamed Columns" = Table.RenameColumns(#"Promoted Headers",{{"country_code", "Country Code"}, {"country_name", "Country Name"}, {"region_code", "Region Code"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

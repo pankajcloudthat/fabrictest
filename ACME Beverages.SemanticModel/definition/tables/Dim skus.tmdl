@@ -1,0 +1,101 @@
+table 'Dim skus'
+	lineageTag: 75c48442-3711-4591-96ad-f5b10d8f46ad
+
+	column 'SKU ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: b00aeea2-33ff-4884-90cc-01c3d35ea22b
+		summarizeBy: none
+		sourceColumn: SKU ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SKU Code'
+		dataType: string
+		lineageTag: 13665b03-7fd5-4f11-9562-beb778b24acf
+		summarizeBy: none
+		sourceColumn: SKU Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 526bc958-818a-46e8-8b59-cac0470a3ff5
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 718841d6-fa09-42f7-8a6d-98ed03a352c1
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Variant
+		dataType: string
+		lineageTag: f08d9d9b-2d22-4bdb-ac1f-4754b478cb6a
+		summarizeBy: none
+		sourceColumn: Variant
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Pack Format'
+		dataType: string
+		lineageTag: 62fc4ea7-2823-4d45-aa9f-010d53a2439f
+		summarizeBy: none
+		sourceColumn: Pack Format
+
+		annotation SummarizationSetBy = Automatic
+
+	column Multipack
+		dataType: string
+		lineageTag: 85c4140c-3aa6-4bbc-9c60-aa73676c1564
+		summarizeBy: none
+		sourceColumn: Multipack
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price GC'
+		dataType: double
+		isHidden
+		lineageTag: 8815c2bc-1d54-47ff-8c6e-4d136ed990e4
+		summarizeBy: sum
+		sourceColumn: Selling Price GC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'COGS GC'
+		dataType: double
+		isHidden
+		lineageTag: 3c42c5f1-3e8d-4f84-b199-6ab6337648cc
+		summarizeBy: sum
+		sourceColumn: COGS GC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dim skus' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\skus.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"sku_id", Int64.Type}, {"sku_code", type text}, {"category", type text}, {"brand", type text}, {"variant", type text}, {"pack_format", type text}, {"multipack", type text}, {"selling_price_gc", type number}, {"cogs_gc", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"sku_id", "SKU ID"}, {"sku_code", "SKU Code"}, {"category", "Category"}, {"brand", "Brand"}, {"variant", "Variant"}, {"pack_format", "Pack Format"}, {"multipack", "Multipack"}, {"selling_price_gc", "Selling Price GC"}, {"cogs_gc", "COGS GC"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

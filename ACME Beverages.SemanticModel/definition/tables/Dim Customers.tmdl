@@ -1,0 +1,116 @@
+table 'Dim Customers'
+	lineageTag: 62c0d058-ff08-44ac-894b-1675b43dbf16
+
+	column 'Customer ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1ec253dc-e1e1-4761-b7fb-1c99118176b2
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: 8b6f1e35-5baf-4e6c-b137-8580117b4e3f
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dc04a19a-2722-4193-8deb-e7b76161bd97
+		summarizeBy: count
+		sourceColumn: Sales Rep ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Type'
+		dataType: string
+		lineageTag: 47cc5638-266d-4651-a6ad-e5bed1ee74f9
+		summarizeBy: none
+		sourceColumn: Customer Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Region'
+		dataType: string
+		lineageTag: e503d4a6-7d60-4559-b02a-f4f7742f6054
+		summarizeBy: none
+		sourceColumn: Customer Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Country'
+		dataType: string
+		lineageTag: 2f40231f-2ede-467a-99b3-dbfb1e6509c7
+		summarizeBy: none
+		sourceColumn: Customer Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer City'
+		dataType: string
+		lineageTag: ee20749c-aa32-4000-894b-27d9df231e68
+		summarizeBy: none
+		sourceColumn: Customer City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Transaction Currency'
+		dataType: string
+		lineageTag: 4cd8dd02-b2b3-4758-8aae-8a7dcb4d5a10
+		summarizeBy: none
+		sourceColumn: Customer Transaction Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Territory ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e20d41d2-dfe1-47cc-81bf-724cbd025d2c
+		summarizeBy: count
+		sourceColumn: Territory ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Tier'
+		dataType: double
+		isHidden
+		lineageTag: 22d899aa-1ece-43d9-af93-344d1a95d0f4
+		summarizeBy: sum
+		sourceColumn: Customer Tier
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dim Customers' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\customers.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"customer_id", Int64.Type}, {"customer_name", type text}, {"sales_rep_id", Int64.Type}, {"customer_type", type text}, {"customer_region", type text}, {"customer_country", type text}, {"customer_city", type text}, {"customer_sales_territory", type text}, {"customer_transaction_currency", type text}, {"territory_id", Int64.Type}, {"customer_tier", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"customer_id", "Customer ID"}, {"customer_name", "Customer Name"}, {"sales_rep_id", "Sales Rep ID"}, {"customer_type", "Customer Type"}, {"customer_region", "Customer Region"}, {"customer_country", "Customer Country"}, {"customer_city", "Customer City"}, {"customer_sales_territory", "Customer Sales Territory"}, {"customer_transaction_currency", "Customer Transaction Currency"}, {"territory_id", "Territory ID"}, {"customer_tier", "Customer Tier"}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Renamed Columns",{"Customer ID", "Customer Name", "Sales Rep ID", "Customer Type", "Customer Region", "Customer Country", "Customer City", "Customer Transaction Currency", "Territory ID", "Customer Tier"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,246 @@
+table 'Fact Transactions'
+	lineageTag: 9e427b66-7891-44ee-ba86-5b5d9f83df2b
+
+	column 'Date ID'
+		dataType: double
+		formatString: 0
+		lineageTag: 341ae52e-4b96-442c-9fb1-f9bb6db086dc
+		summarizeBy: none
+		sourceColumn: Date ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 421f2a01-364f-469e-96ab-2877ea874acf
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 28d546bb-86a5-4313-a740-ba8a72a7cb64
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 98b6b422-41dd-4056-bb2d-17b3f7ed8bbe
+		summarizeBy: none
+		sourceColumn: Sales Rep ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Territory ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e3e17dd-1e42-4044-95ad-632461099219
+		summarizeBy: count
+		sourceColumn: Territory ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SKU ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: f4194994-27dc-4107-b197-7e5b90e0ba39
+		summarizeBy: none
+		sourceColumn: SKU ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice ID'
+		dataType: string
+		lineageTag: 3c3aa210-c42c-4e1d-b248-207e17ff6541
+		summarizeBy: none
+		sourceColumn: Invoice ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Price GC'
+		dataType: double
+		lineageTag: a5b53fd4-b154-4a34-ae2b-f09e396502d2
+		summarizeBy: sum
+		sourceColumn: Selling Price GC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Gross Revenue GC'
+		dataType: double
+		lineageTag: b0eccf0b-bdbe-4f20-b92b-522dfbfa2b13
+		summarizeBy: sum
+		sourceColumn: Gross Revenue GC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount GC'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2263b4b7-9b26-48b3-a4c0-ce0b8e7de9bb
+		summarizeBy: sum
+		sourceColumn: Discount GC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Net Revenue GC'
+		dataType: double
+		lineageTag: 3b30fa7e-f8a2-4be9-93ee-7a6309559747
+		summarizeBy: sum
+		sourceColumn: Net Revenue GC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'COGS GC'
+		dataType: double
+		lineageTag: c889d9cf-e29a-4af8-a37f-dae240ca9e7f
+		summarizeBy: sum
+		sourceColumn: COGS GC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total COGS GC'
+		dataType: double
+		lineageTag: ee9dc38a-79c0-4712-bf64-657409ef4b71
+		summarizeBy: sum
+		sourceColumn: Total COGS GC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Gross Profit GC'
+		dataType: double
+		lineageTag: f58b126e-3dcd-49f9-94c2-7bd000002e93
+		summarizeBy: sum
+		sourceColumn: Gross Profit GC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Selling Price LC'
+		dataType: double
+		lineageTag: 7e4d3cb3-20d3-4f1f-a781-cd3cfad6c6f5
+		summarizeBy: sum
+		sourceColumn: Selling Price LC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Gross Revenue LC'
+		dataType: double
+		lineageTag: 3bd217bc-c340-404c-b192-17bb66112f1e
+		summarizeBy: sum
+		sourceColumn: Gross Revenue LC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Discount LC'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d4e28ae-5795-43ef-81c4-9dfdf469daa6
+		summarizeBy: sum
+		sourceColumn: Discount LC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Net Revenue LC'
+		dataType: double
+		lineageTag: bfdea7f6-3ca1-4ec0-8bc0-0a4e658c70bb
+		summarizeBy: sum
+		sourceColumn: Net Revenue LC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total COGS LC'
+		dataType: double
+		lineageTag: 36055c43-6ba6-4a44-97dd-6f96b2f30e4c
+		summarizeBy: sum
+		sourceColumn: Total COGS LC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Gross Profit LC'
+		dataType: double
+		lineageTag: d98ec399-2610-49b8-ba75-7e1a7acfc970
+		summarizeBy: sum
+		sourceColumn: Gross Profit LC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Currency key'
+		dataType: int64
+		formatString: 0
+		lineageTag: fab67d9a-640f-402a-b47c-2d6abb167ce3
+		summarizeBy: none
+		sourceColumn: Currency key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country Code'
+		dataType: string
+		lineageTag: a4c7d093-04d9-4824-a27b-e26268dcc50b
+		summarizeBy: none
+		sourceColumn: Country Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: double
+		formatString: 0
+		lineageTag: c67153f7-4b0e-489d-aeda-07e5f0a379d2
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Transactions' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\brewery_transactions_complete.csv"),[Delimiter=",", Columns=37, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date_id", Int64.Type}, {"date", type date}, {"customer_id", Int64.Type}, {"sales_rep_id", Int64.Type}, {"customer_name", type text}, {"customer_type", type text}, {"customer_region", type text}, {"customer_country", type text}, {"customer_city", type text}, {"customer_sales_territory", type text}, {"customer_transaction_currency", type text}, {"territory_id", Int64.Type}, {"sku_id", Int64.Type}, {"sku_code", type text}, {"category", type text}, {"brand", type text}, {"variant", type text}, {"pack_format", type text}, {"multipack", type text}, {"invoice_id", type text}, {"invoice_line_number", Int64.Type}, {"gross_sale_units", Int64.Type}, {"exchange_rate", type number}, {"selling_price_gc", type number}, {"gross_revenue_gc", type number}, {"discount_gc", Int64.Type}, {"net_revenue_gc", type number}, {"cogs_gc", type number}, {"total_cogs_gc", type number}, {"gross_profit_gc", type number}, {"selling_price_lc", type number}, {"gross_revenue_lc", type number}, {"discount_lc", Int64.Type}, {"net_revenue_lc", type number}, {"total_cogs_lc", type number}, {"gross_profit_lc", type number}, {"promotion", type text}}),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Changed Type",{"date_id", "date", "customer_id", "sales_rep_id", "customer_region", "customer_country", "customer_transaction_currency", "territory_id", "sku_id", "invoice_id", "selling_price_gc", "gross_revenue_gc", "discount_gc", "net_revenue_gc", "cogs_gc", "total_cogs_gc", "gross_profit_gc", "selling_price_lc", "gross_revenue_lc", "discount_lc", "net_revenue_lc", "total_cogs_lc", "gross_profit_lc"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"date_id", "Date ID"}, {"date", "Date"}, {"customer_id", "Customer ID"}, {"sales_rep_id", "Sales Rep ID"}, {"territory_id", "Territory ID"}, {"sku_id", "SKU ID"}, {"invoice_id", "Invoice ID"}, {"selling_price_gc", "Selling Price GC"}, {"gross_revenue_gc", "Gross Revenue GC"}, {"discount_gc", "Discount GC"}, {"net_revenue_gc", "Net Revenue GC"}, {"cogs_gc", "COGS GC"}, {"total_cogs_gc", "Total COGS GC"}, {"gross_profit_gc", "Gross Profit GC"}, {"selling_price_lc", "Selling Price LC"}, {"gross_revenue_lc", "Gross Revenue LC"}, {"discount_lc", "Discount LC"}, {"net_revenue_lc", "Net Revenue LC"}, {"total_cogs_lc", "Total COGS LC"}, {"gross_profit_lc", "Gross Profit LC"}, {"customer_transaction_currency", "Transaction Currency"}}),
+				    #"Currency merge" = Table.NestedJoin(#"Renamed Columns", {"Transaction Currency"}, #"Dim Currency", {"currency_code"}, "Dim Currency", JoinKind.LeftOuter),
+				    #"Customer merge" = Table.NestedJoin(#"Currency merge", {"customer_country", "customer_region"}, #"Dim Countries", {"Country Code", "Region Code"}, "Dim Countries", JoinKind.LeftOuter),
+				    #"Expanded Dim Countries" = Table.ExpandTableColumn(#"Customer merge", "Dim Countries", {"Country Code"}, {"Dim Countries.Country Code"}),
+				    #"Expanded Dim Currency" = Table.ExpandTableColumn(#"Expanded Dim Countries", "Dim Currency", {"currency_key"}, {"Dim Currency.currency_key"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Expanded Dim Currency",{{"Dim Currency.currency_key", "Currency key"}, {"Dim Countries.Country Code", "Country Code"}}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1",{"Date ID", "Date", "Customer ID", "Sales Rep ID", "Territory ID", "SKU ID", "Invoice ID", "Selling Price GC", "Gross Revenue GC", "Discount GC", "Net Revenue GC", "COGS GC", "Total COGS GC", "Gross Profit GC", "Selling Price LC", "Gross Revenue LC", "Discount LC", "Net Revenue LC", "Total COGS LC", "Gross Profit LC", "Currency key", "Country Code"}),
+				    #"Inserted Year" = Table.AddColumn(#"Removed Other Columns1", "Year", each Date.Year([Date]), Int64.Type),
+				    #"Filtered Rows" = Table.SelectRows(#"Inserted Year", each [Year] <> 2023),
+				    #"Appended Query" = Table.Combine({#"Filtered Rows", #"2026"})
+				in
+				    #"Appended Query"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

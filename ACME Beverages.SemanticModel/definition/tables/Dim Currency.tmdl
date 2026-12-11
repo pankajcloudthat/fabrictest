@@ -1,0 +1,54 @@
+table 'Dim Currency'
+	isHidden
+	lineageTag: e6323aa2-d28f-413e-a3cd-4fc568af1a3b
+
+	column currency_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 668d6242-f80b-4d84-8ea8-3614c6e3a30a
+		summarizeBy: none
+		sourceColumn: currency_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_code
+		dataType: string
+		isHidden
+		lineageTag: 7cbc02d5-11d2-4435-95d2-3214a62ed795
+		summarizeBy: none
+		sourceColumn: currency_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency_name
+		dataType: string
+		isHidden
+		lineageTag: cbfb3c1e-f63c-4986-8ffb-826782e0bd32
+		summarizeBy: none
+		sourceColumn: currency_name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Currency' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\Dim_Currency (1).csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"currency_key", Int64.Type}, {"currency_code", type text}, {"currency_name", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

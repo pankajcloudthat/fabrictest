@@ -1,0 +1,113 @@
+table 'P&L Data'
+	lineageTag: 89a70849-181f-408f-a2a1-24d6396e9b36
+
+	column Account
+		dataType: string
+		lineageTag: 9a9649b1-a9e6-4395-99e5-b8c5972a141d
+		summarizeBy: none
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column Version
+		dataType: string
+		lineageTag: 07e45f50-dc4d-4585-9e3b-c695f99a65a7
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 006cd76b-04e1-41ca-b3d8-f82de14582c8
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 76ee8cf9-625d-4952-a2e9-1edd150195d5
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Name'
+		dataType: string
+		lineageTag: 9866e35a-caf0-4db0-b2d7-d3c621e7b1cc
+		summarizeBy: none
+		sourceColumn: Quarter Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: d2802012-f97d-4ddf-9126-941b36f9fd3a
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: e5784db8-5fdb-4831-bbf7-9f8a646da97d
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: 5014f7f4-8d51-47f1-ad81-e9d82deaa542
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8bfbc7f8-7232-433b-8a44-94a541969627
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: eaebc358-7cf8-4891-9b53-f1fba783427d
+
+		level Year
+			lineageTag: 1794771d-4053-4939-b912-23972c86e1a2
+			column: Year
+
+		level 'Quarter Name'
+			lineageTag: 4374a45f-617e-4a86-9a56-1679e4cae65e
+			column: 'Quarter Name'
+
+		level 'Month Name'
+			lineageTag: a122959d-e26d-48d5-8ac8-712c65333bc8
+			column: 'Month Name'
+
+	partition 'P&L Data' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\TejaswiniRamasubrama\Downloads\ACME Beverages VDT.xlsx"), null, true),
+				    #"P&L Database_Sheet" = Source{[Item="P&L Database",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"P&L Database_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Account", type text}, {"Version", type text}, {"Year", Int64.Type}, {"Quarter", Int64.Type}, {"Quarter Name", type text}, {"Month", Int64.Type}, {"Month Name", type text}, {"Value", type number}, {"Date", type date}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

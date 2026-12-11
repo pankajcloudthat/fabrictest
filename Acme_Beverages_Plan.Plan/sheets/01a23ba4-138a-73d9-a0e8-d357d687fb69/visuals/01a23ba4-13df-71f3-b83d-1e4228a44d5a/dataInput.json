@@ -1,0 +1,128 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/DataInput/1.0.0/schema.json",
+  "columns": [
+    {
+      "boundToFilterContext": 10,
+      "columnMeta": {
+        "data_type": "Number",
+        "description": null,
+        "id": "429924671828681645",
+        "label": "2025 COGS",
+        "measure_type": {
+          "Native": {
+            "measure_role": "ACMeasure"
+          }
+        },
+        "name": "2025 COGS"
+      },
+      "dataInputType": 6,
+      "description": null,
+      "measureGuid": "429924671828681645",
+      "name": "2025 COGS",
+      "visualId": "01a23ba4-13df-71f3-b83d-1e4228a44d5a"
+    },
+    {
+      "boundToFilterContext": 10,
+      "columnMeta": {
+        "data_type": "Number",
+        "description": null,
+        "id": "149011178327164301",
+        "label": "Sum of 2026 Sales Plan",
+        "measure_type": {
+          "Native": {
+            "measure_role": "ACMeasure"
+          }
+        },
+        "name": "Sum of 2026 Sales Plan"
+      },
+      "dataInputType": 6,
+      "description": null,
+      "measureGuid": "149011178327164301",
+      "name": "Sum of 2026 Sales Plan",
+      "visualId": "01a23ba4-13df-71f3-b83d-1e4228a44d5a"
+    },
+    {
+      "boundToFilterContext": 10,
+      "columnMeta": {
+        "data_type": "Number",
+        "description": "",
+        "id": "8481398228482960189",
+        "label": "Sales PlanNumber",
+        "measure_type": {
+          "DataInput": {
+            "allow_input": "ReadAndEdit",
+            "bound_to_filter_context": true,
+            "column_type": {
+              "Number": {
+                "default_value": null,
+                "distribute_parent_value_to_children": true,
+                "max_value": null,
+                "min_value": null
+              }
+            },
+            "disable_write_access": false,
+            "id": "",
+            "on_change_formula": "",
+            "title": "Sales PlanNumber"
+          }
+        }
+      },
+      "dataInputType": 6,
+      "description": null,
+      "measureGuid": "8481398228482960189",
+      "name": "Sales PlanNumber",
+      "visualId": "01a23ba4-13df-71f3-b83d-1e4228a44d5a"
+    },
+    {
+      "boundToFilterContext": 10,
+      "columnMeta": {
+        "data_type": "Number",
+        "description": "",
+        "id": "920828117035141988",
+        "label": "COGS",
+        "measure_type": {
+          "DataInput": {
+            "allow_input": "ReadAndEdit",
+            "bound_to_filter_context": true,
+            "column_type": {
+              "Number": {
+                "default_value": null,
+                "distribute_parent_value_to_children": true,
+                "max_value": null,
+                "min_value": null
+              }
+            },
+            "disable_write_access": false,
+            "id": "",
+            "on_change_formula": "",
+            "title": "COGS"
+          }
+        }
+      },
+      "dataInputType": 6,
+      "description": null,
+      "measureGuid": "920828117035141988",
+      "name": "COGS",
+      "visualId": "01a23ba4-13df-71f3-b83d-1e4228a44d5a"
+    },
+    {
+      "boundToFilterContext": 20,
+      "columnMeta": {
+        "data_type": "Number",
+        "description": "",
+        "id": "3127465639176052025",
+        "label": "Gross Profit",
+        "measure_type": {
+          "Formula": {
+            "formula": "M_8481398228482960189-M_920828117035141988"
+          }
+        }
+      },
+      "dataInputType": 6,
+      "description": null,
+      "measureGuid": "3127465639176052025",
+      "name": "Gross Profit",
+      "visualId": "01a23ba4-13df-71f3-b83d-1e4228a44d5a"
+    }
+  ]
+}

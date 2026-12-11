@@ -1,0 +1,297 @@
+table 'Dim Date'
+	lineageTag: 38432edc-d4d6-4fb3-b58c-f23394265a59
+	dataCategory: Time
+
+	column 'Date ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0e12ca23-9a37-4813-8179-c69896e5072c
+		summarizeBy: none
+		sourceColumn: Date ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 25a8197d-a2e4-464a-a4d9-9d8904da4251
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Date US'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 429a7a7c-6710-4a15-b33e-ba2eef3daf89
+		summarizeBy: none
+		sourceColumn: Date US
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: dc77e1ac-ec7b-4cf3-88bb-5e64df8fad49
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 57858071-db3a-4a5f-bd92-d786504e6a37
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short Name'
+		dataType: string
+		lineageTag: 0d589535-2cf7-4e00-b58a-db2ee86ec19b
+		summarizeBy: none
+		sourceColumn: Month Short Name
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f11e4d4-f60d-47aa-8022-31a0af384f05
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter Name'
+		dataType: string
+		lineageTag: 23d0eced-d24d-44d6-9530-69fe19c7fa17
+		summarizeBy: none
+		sourceColumn: Quarter Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 67e68d1f-7325-4b39-9d88-a62f6dc7c4d5
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Of Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3817ceda-a317-4a11-b670-0a1f6ae92e9a
+		summarizeBy: sum
+		sourceColumn: Day Of Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		isHidden
+		lineageTag: ceb78f6d-560e-42c2-8ec5-5335f589eaa3
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 94bbe50f-e13c-422e-b4d4-e35ef5d2ab0b
+		summarizeBy: sum
+		sourceColumn: Year Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Of Year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 302be4d0-ad8c-4b0f-a047-a64da8d05301
+		summarizeBy: sum
+		sourceColumn: Day Of Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Of Month'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: ffea336c-a5b4-487b-98e2-de5cb20cfe7b
+		summarizeBy: none
+		sourceColumn: Start Of Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start Of Quarter'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 6b246897-50b8-4de9-80c9-d7e6f60f149c
+		summarizeBy: none
+		sourceColumn: Start Of Quarter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start Of Year'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: d818e7fb-6476-4059-9db9-cb29eba1590f
+		summarizeBy: none
+		sourceColumn: Start Of Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Of Month'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: c68564dc-c11b-4bf7-b39d-847c59c3249b
+		summarizeBy: none
+		sourceColumn: End Of Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Of Quarter'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: b89b21f0-c6a5-4756-9248-58cf85ff7e35
+		summarizeBy: none
+		sourceColumn: End Of Quarter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'End Of Year'
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 4f45ce02-9eda-4c31-ba70-9411dbf2de4c
+		summarizeBy: none
+		sourceColumn: End Of Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Week Of Month'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 37e2ba1e-7195-41b2-b7e0-534dba75aa61
+		summarizeBy: sum
+		sourceColumn: Week Of Month
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Of Year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f93bfddc-b731-4b21-8cfa-742897cef066
+		summarizeBy: sum
+		sourceColumn: Week Of Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days In Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d556948-cb54-4223-b64f-4a0a6ba8692a
+		summarizeBy: sum
+		sourceColumn: Days In Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ccdfcedf-3a07-488e-9cf1-974bca47d098
+		summarizeBy: sum
+		sourceColumn: Is Weekend
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 2f2b68fc-679e-44b0-a4c5-64ee8373dccf
+
+		level Year
+			lineageTag: 9d84d274-e2f4-44db-b4a1-96200d291892
+			column: Year
+
+		level 'Quarter Name'
+			lineageTag: 2bb132ce-288b-4d83-9c58-dd8cf3c0d3cb
+			column: 'Quarter Name'
+
+		level 'Month Short Name'
+			lineageTag: 75919ecb-2178-4c52-b644-b50bd4f8a8bd
+			column: 'Month Short Name'
+
+	partition 'Dim Date' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\dates2026.csv"),[Delimiter=",", Columns=23, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date_id", Int64.Type}, {"Date", type date}, {"Date_US", type date}, {"year", Int64.Type}, {"month", Int64.Type}, {"month_short_name", type text}, {"quarter", Int64.Type}, {"quarter_name", type text}, {"day", Int64.Type}, {"day_of_week", Int64.Type}, {"day_name", type text}, {"year_month", Int64.Type}, {"day_of_year", Int64.Type}, {"start_of_month", type date}, {"start_of_quarter", type date}, {"start_of_year", type date}, {"end_of_month", type date}, {"end_of_quarter", type date}, {"end_of_year", type date}, {"week_of_month", Int64.Type}, {"week_of_year", Int64.Type}, {"days_in_month", Int64.Type}, {"is_weekend", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"date_id", "Date ID"}, {"Date_US", "Date US"}, {"year", "Year"}, {"month", "Month"}, {"month_short_name", "Month Short Name"}, {"quarter", "Quarter"}, {"quarter_name", "Quarter Name"}, {"day", "Day"}, {"day_of_week", "Day Of Week"}, {"day_name", "Day Name"}, {"year_month", "Year Month"}, {"day_of_year", "Day Of Year"}, {"start_of_month", "Start Of Month"}, {"start_of_quarter", "Start Of Quarter"}, {"start_of_year", "Start Of Year"}, {"end_of_month", "End Of Month"}, {"end_of_quarter", "End Of Quarter"}, {"end_of_year", "End Of Year"}, {"week_of_month", "Week Of Month"}, {"week_of_year", "Week Of Year"}, {"days_in_month", "Days In Month"}, {"is_weekend", "Is Weekend"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

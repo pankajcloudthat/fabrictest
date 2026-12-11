@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SQLDatabase",
+    "displayName": "__fabric_plan_sys",
+    "description": "DoNotEdit Auto-created for storing Planning artifacts Metadata in this workspace"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "39cf193c-b85b-9965-4c82-cf70ffc196e6"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Definition/1.0.0/schema.json",
+  "appDBconnection": "200b35b2-d06e-4ac8-8391-17e8670d9e9d",
+  "cube": {
+    "partitionRefIds": []
+  },
+  "semanticModelReference": {
+    "artifactId": 0,
+    "datasetRelations": [
+      {
+        "dependentArtifactId": 7221561,
+        "settings": "Association"
+      }
+    ],
+    "directLakeMode": false,
+    "directQueryMode": false,
+    "recordGuid": "01a23a1b-919e-75ac-84b7-2cfa15b8c544",
+    "semanticModelId": "95f2679c-2837-814d-4fc3-5a435b280c3c",
+    "semanticModelName": "ACME Beverages",
+    "semanticModelWorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "semanticModelWorkspaceName": "WORKSPACE_NAME_PLACEHOLDER",
+    "sourceType": "WORKLOAD",
+    "url": "https://app.powerbi.com/groups/00000000-0000-0000-0000-000000000000/datasets/95f2679c-2837-814d-4fc3-5a435b280c3c"
+  },
+  "sheets": [
+    {
+      "displayName": "Plan Intro",
+      "isHidden": false,
+      "recordGuid": "01a23a1c-6b39-7728-9416-b67219c6a447",
+      "sheetType": "PLANNING",
+      "workloadItemEntityVisuals": [
+        {
+          "isEmbedded": false,
+          "visualId": "01a23a1c-6bc0-747d-a86b-828534c91c2f",
+          "visualType": "PLANNING"
+        }
+      ]
+    },
+    {
+      "displayName": "Gross Profit",
+      "isHidden": false,
+      "recordGuid": "01a23ba4-138a-73d9-a0e8-d357d687fb69",
+      "sheetType": "PLANNING",
+      "workloadItemEntityVisuals": [
+        {
+          "isEmbedded": false,
+          "visualId": "01a23ba4-13df-71f3-b83d-1e4228a44d5a",
+          "visualType": "PLANNING"
+        }
+      ]
+    }
+  ],
+  "workloadItemName": "Acme_Beverages_Plan"
+}

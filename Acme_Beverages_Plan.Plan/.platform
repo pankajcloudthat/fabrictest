@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Plan",
+    "displayName": "Acme_Beverages_Plan"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bbd9ecee-70e7-9312-47bf-662cb4cdb31a"
+  }
+}

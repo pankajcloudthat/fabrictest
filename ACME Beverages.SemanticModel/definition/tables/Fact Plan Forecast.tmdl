@@ -1,0 +1,115 @@
+table 'Fact Plan Forecast'
+	lineageTag: e1983137-2fd1-4b01-9a83-203010a5d7b9
+
+	column RegionCode
+		dataType: string
+		lineageTag: c3f82c66-5fcd-467d-892a-ea0f41161149
+		summarizeBy: none
+		sourceColumn: RegionCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryName
+		dataType: string
+		lineageTag: 4bdedd31-9b89-4d14-bee4-e85536e04220
+		summarizeBy: none
+		sourceColumn: CountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerType
+		dataType: string
+		lineageTag: 2473d8aa-ec7d-434b-8f45-e39f506e631c
+		summarizeBy: none
+		sourceColumn: CustomerType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 73abbbea-2229-4c0d-a5fd-845f76bb27d0
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 1ad541ce-e4ee-49bd-8ffa-495faa6e9107
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Variant
+		dataType: string
+		lineageTag: 75a32fd2-da19-45ac-a550-2b067d6288aa
+		summarizeBy: none
+		sourceColumn: Variant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 29e7600c-2536-49df-94d2-2fba2d29114f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Measure
+		dataType: string
+		lineageTag: b94bad39-2b70-4beb-ba5d-cb26d889e8b0
+		summarizeBy: none
+		sourceColumn: Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: d755342b-3f5c-42e2-903c-e7499cbdb6a8
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Fact Plan Forecast' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\Plan forecast data.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Renamed Columns" = Table.RenameColumns(Source,{{"Column1", "RegionCode"}, {"Column2", "CountryName"}, {"Column3", "CustomerType"}, {"Column4", "Brand"}, {"Column5", "Category"}, {"Column6", "Variant"}, {"Column7", "Year"}, {"Column8", "Month"}, {"Column9", "Measure"}, {"Column10", "Value"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"RegionCode", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [Value] <> null),
+				    #"Filtered Rows3" = Table.SelectRows(#"Filtered Rows", each [Year] <> "2023"),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows3", each [RegionCode] <> "All" and
+				        [CountryName] <> "All" and
+				        [CustomerType] <> "All" and
+				        [Brand] <> "All" and
+				        [Category] <> "All" and
+				        [Variant] <> "All" and
+				        [Measure] <> "All" and
+				        [Year] <> "All" and
+				        [Month] <> "All"),
+				    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each [Value] <> "NULL"),
+				    #"Pivoted Column" = Table.Pivot(#"Filtered Rows2", List.Distinct(#"Filtered Rows2"[Measure]), "Measure", "Value"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Pivoted Column",{{"Plan", type number}, {"Forecast", type number}, {"AC vs PY%", type number}, {"Plan Weights", type number}, {"Forecast Weights", type number}, {"Total Gross Revenue GC", type number}}),
+				    #"Grouped Rows" = Table.Group(#"Changed Type1", {"RegionCode", "CountryName", "CustomerType", "Brand", "Category", "Variant", "Year", "Month"}, {{"Plan", each List.Sum([Plan]), type nullable text}, {"Forecast", each List.Sum([Forecast]), type nullable text}, {"AC vs PY%", each List.Sum([#"AC vs PY%"]), type nullable text}, {"Plan Weights", each List.Sum([Plan Weights]), type nullable text}, {"Forecast Weights", each List.Sum([Forecast Weights]), type nullable text}, {"Total Gross Revenue GC", each List.Sum([Total Gross Revenue GC]), type nullable text}}),
+				    #"Filtered Rows4" = Table.SelectRows(#"Grouped Rows", each ([Plan] <> null)),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Filtered Rows4",{{"Forecast", type number}, {"AC vs PY%", type number}, {"Plan Weights", type number}, {"Forecast Weights", type number}, {"Total Gross Revenue GC", type number}, {"Plan", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type2", "Date", each Date.FromText(Text.From([Year]) & "-" & Text.PadStart(Text.From([Month]), 2, "0") & "-01"),type date),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"RegionCode", "CountryName", "CustomerType", "Brand", "Category", "Variant", "Date", "Plan", "Forecast", "Total Gross Revenue GC"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Other Columns",{{"Total Gross Revenue GC", "Actual"}}),
+				    #"Unpivoted Only Selected Columns" = Table.Unpivot(#"Renamed Columns1", {"Plan", "Forecast", "Actual"}, "Measure", "Value")
+				in
+				    #"Unpivoted Only Selected Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,78 @@
+table 'Dim Sales reps'
+	isHidden
+	lineageTag: cbbf5127-68dd-4d5e-bf6c-07e300b1b37a
+
+	column 'Sales Rep ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6fb0fd14-db3d-4386-9473-0ed538516bfa
+		summarizeBy: none
+		sourceColumn: Sales Rep ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep Name'
+		dataType: string
+		isHidden
+		lineageTag: 08354480-39ac-4d57-86e2-ab7a4c1c8008
+		summarizeBy: none
+		sourceColumn: Sales Rep Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep Email'
+		dataType: string
+		isHidden
+		lineageTag: 9d9d2391-91c8-4b7b-8106-859024c08063
+		summarizeBy: none
+		sourceColumn: Sales Rep Email
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep Region'
+		dataType: string
+		isHidden
+		lineageTag: 7214d12b-8796-43dd-adb9-d8819cc9b204
+		summarizeBy: none
+		sourceColumn: Sales Rep Region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Territory ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 27c83be0-b9e5-4e19-86cb-78f581d818af
+		summarizeBy: count
+		sourceColumn: Primary Territory ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Sales reps' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\sales_reps.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"sales_rep_id", Int64.Type}, {"sales_rep_name", type text}, {"sales_rep_email", type text}, {"sales_rep_region", type text}, {"primary_territory_id", Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"sales_rep_id", "Sales Rep ID"}, {"sales_rep_name", "Sales Rep Name"}, {"sales_rep_email", "Sales Rep Email"}, {"sales_rep_region", "Sales Rep Region"}, {"primary_territory_id", "Primary Territory ID"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

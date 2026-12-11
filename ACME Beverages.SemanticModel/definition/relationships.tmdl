@@ -1,0 +1,83 @@
+relationship AutoDetected_ce3cdecb-a773-4f9c-86d7-eaed7da235d0
+	fromColumn: 'Fact Transactions'.'Date ID'
+	toColumn: 'Dim Date'.'Date ID'
+
+relationship AutoDetected_45a8e74a-0728-4234-a3be-6c16e7479ab0
+	fromColumn: 'Fact Transactions'.'Customer ID'
+	toColumn: 'Dim Customers'.'Customer ID'
+
+relationship AutoDetected_3eed3f64-2b59-49bc-8306-301dc64f8f8f
+	fromColumn: 'Fact Transactions'.'Sales Rep ID'
+	toColumn: 'Dim Sales reps'.'Sales Rep ID'
+
+relationship AutoDetected_5ddcba8a-9673-4062-932e-2069d55b9b18
+	fromColumn: 'Fact Transactions'.'SKU ID'
+	toColumn: 'Dim skus'.'SKU ID'
+
+relationship AutoDetected_4824e99f-fddf-43a2-9ae9-51874d9069ba
+	fromColumn: 'Dim Countries'.'Region Code'
+	toColumn: 'Dim Regions'.'Region Code'
+
+relationship AutoDetected_777dcd5e-9e0f-4475-8be2-9fd2ca6f7117
+	fromColumn: 'Fact Transactions'.'Currency key'
+	toColumn: 'Dim Currency'.currency_key
+
+relationship 2c8cd5a8-82c8-3abe-689b-19b43f0e1be8
+	fromColumn: 'Dim Exchange rates'.'From Currency'
+	toColumn: 'Dim Currency'.currency_code
+
+relationship 920baa9e-26b0-c329-1da1-98832a44501b
+	isActive: false
+	fromColumn: 'Dim Exchange rates'.'To Currency'
+	toColumn: 'Dim Currency'.currency_code
+
+relationship f4f211bb-535e-a3a9-8988-f4e78e90857c
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Dim Countries'.'Region Code'
+	toColumn: 'Dim Territories'.'Territory Region'
+
+relationship dbe74415-8810-c74e-5428-ffb7202bccec
+	fromColumn: 'Fact Transactions'.'Country Code'
+	toColumn: 'Dim Countries'.'Country Code'
+
+relationship AutoDetected_5aea903a-0b79-4fc3-9222-4769765b026a
+	fromColumn: 'Fact Plan Forecast'.CountryName
+	toColumn: 'Dim Countries'.'Country Name'
+
+relationship 50d12f9c-81eb-e7ee-1392-8a54d2ad4d99
+	fromColumn: 'Fact Plan Forecast'.Date
+	toColumn: 'Dim Date'.Date
+
+relationship 1a6b1744-cfee-161e-3ead-f557e1fbe671
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Dim skus'.Category
+	toColumn: 'Fact Plan Forecast'.Category
+
+relationship AutoDetected_1825de65-42b5-4145-adea-70323e859f10
+	fromColumn: 2026.'Customer ID'
+	toColumn: 'Dim Customers'.'Customer ID'
+
+relationship AutoDetected_9dea402e-c307-4227-994e-296fcf6a4460
+	fromColumn: 2026.'Sales Rep ID'
+	toColumn: 'Dim Sales reps'.'Sales Rep ID'
+
+relationship AutoDetected_b33133cb-dd8a-4a3c-8d1f-2323f79fa897
+	fromColumn: 2026.'Territory ID'
+	toColumn: 'Dim Territories'.'Territory ID'
+
+relationship AutoDetected_7aa7b396-bd33-461b-bac9-6d0da5fa60f3
+	isActive: false
+	fromColumn: 2026.'SKU ID'
+	toColumn: 'Dim skus'.'SKU ID'
+
+relationship AutoDetected_4300d660-dfde-47ef-8e55-8df030254c6f
+	fromColumn: 2026.'Currency key'
+	toColumn: 'Dim Currency'.currency_key
+
+relationship AutoDetected_d82e5ea4-5291-4fae-a444-959eb6cd20b2
+	isActive: false
+	fromColumn: 2026.'Country Code'
+	toColumn: 'Dim Countries'.'Country Code'
+

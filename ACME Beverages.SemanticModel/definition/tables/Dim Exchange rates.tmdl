@@ -1,0 +1,82 @@
+table 'Dim Exchange rates'
+	isHidden
+	lineageTag: 91c36901-0a5b-4c42-8bd6-fc891ca849b0
+
+	column 'Exchange ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0883fc7b-027a-4e95-9e73-db8878a7ea02
+		summarizeBy: count
+		sourceColumn: Exchange ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 7ff2f22b-62e7-4b6a-9019-b9330f33f8d5
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'From Currency'
+		dataType: string
+		isHidden
+		lineageTag: 4d7c00ee-1e7a-4065-b6f4-5b38d3e3cd4c
+		summarizeBy: none
+		sourceColumn: From Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'To Currency'
+		dataType: string
+		isHidden
+		lineageTag: aab70405-0188-4223-a282-820efcd4a44d
+		summarizeBy: none
+		sourceColumn: To Currency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exchange Rate'
+		dataType: double
+		isHidden
+		lineageTag: 67dd40d6-000f-47c2-a638-bacc970e7f0c
+		summarizeBy: sum
+		sourceColumn: Exchange Rate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Dim Exchange rates' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\exchange_rates.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"id", Int64.Type}, {"date", type date}, {"from_currency", type text}, {"to_currency", type text}, {"exchange_rate", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"id", "Exchange ID"}, {"date", "Date"}, {"from_currency", "From Currency"}, {"to_currency", "To Currency"}, {"exchange_rate", "Exchange Rate"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

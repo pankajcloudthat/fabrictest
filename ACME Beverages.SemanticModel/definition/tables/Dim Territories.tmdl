@@ -1,0 +1,55 @@
+table 'Dim Territories'
+	isHidden
+	lineageTag: 4a1a283e-9606-4cc0-9496-c7d0f99cc215
+
+	column 'Territory ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e0f2e633-36e8-47f3-be05-952fa0e64b2e
+		summarizeBy: none
+		sourceColumn: Territory ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Territory Name'
+		dataType: string
+		isHidden
+		lineageTag: 5249d135-70c6-43c4-baf1-b8f07a73f142
+		summarizeBy: none
+		sourceColumn: Territory Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Territory Region'
+		dataType: string
+		isHidden
+		lineageTag: 8076cfcc-cf3a-4bfd-91c2-4a41adac17a0
+		summarizeBy: none
+		sourceColumn: Territory Region
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Territories' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\LogeshkumarSivakumar\OneDrive - Lumel Technologies Inc\Lumel\Datasets\Acme Beverages\territories.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"territory_id", Int64.Type}, {"territory_name", type text}, {"territory_region", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"territory_id", "Territory ID"}, {"territory_name", "Territory Name"}, {"territory_region", "Territory Region"}})
+				in
+				    #"Renamed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
